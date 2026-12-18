@@ -11,10 +11,10 @@
 (explicit_constructor_invocation) @custom_expression.outer
 (formal_parameters
   "," @_start .
-  (spread_parameter) @parameter.inner
+  (formal_parameter) @parameter.inner
  (#make-range! "parameter.outer" @_start @parameter.inner))
 
 (formal_parameters
-  . (spread_parameter) @parameter.inner
+  . (formal_parameter) @parameter.inner
   . ","? @_end
  (#make-range! "parameter.outer" @parameter.inner @_end))

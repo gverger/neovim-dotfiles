@@ -87,6 +87,7 @@ vim.keymap.set('x', 'p', 'P', { noremap = true }) -- keep yank buffer
 -- vim.g.markdown_fenced_languages = { "python", "json", "ruby", "bash" }
 
 require('config').setup()
+require('custom').setup()
 
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
   pattern = { "*.mos" },

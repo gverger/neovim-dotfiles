@@ -296,5 +296,24 @@ return {
     "mireq/large_file",
     config = function()
       require("large_file").setup()
+      -- :DoMatchParen/:NoMatchParen font un `windo` puis reviennent à la fenêtre
+      -- par son numéro : depuis une fenêtre flottante (Telescope), le focus
+      -- atterrit ailleurs. On ne bascule matchparen que depuis une fenêtre normale.
+      vim.api.nvim_clear_autocmds({ group = "LargeFileAutocmds", event = "BufEnter" })
+      vim.api.nvim_create_autocmd("BufEnter", {
+        group = "LargeFileAutocmds",
+        callback = function(ev)
+          if vim.api.nvim_win_get_config(0).relative ~= "" then
+            return
+          end
+          if vim.b[ev.buf].is_large_file then
+            if vim.g.loaded_matchparen then
+              vim.cmd("NoMatchParen")
+            end
+          elseif not vim.g.loaded_matchparen then
+            vim.cmd("DoMatchParen")
+          end
+        end,
+      })
     end
   }, }
